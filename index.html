@@ -1,0 +1,261 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans);color:var(--color-text-primary)}
+.wrap{padding:20px 0 36px}
+h2{font-size:17px;font-weight:500;margin-bottom:4px}
+.sub{font-size:12px;color:var(--color-text-tertiary);margin-bottom:20px}
+.tabs{display:flex;gap:4px;margin-bottom:20px;flex-wrap:wrap}
+.tab{padding:7px 14px;font-size:13px;border-radius:20px;border:1px solid var(--color-border-secondary);background:transparent;color:var(--color-text-secondary);cursor:pointer}
+.tab.active{background:var(--color-text-primary);color:var(--color-background-primary);border-color:var(--color-text-primary)}
+.panel{display:none}.panel.active{display:block}
+.section-label{font-size:11px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;color:var(--color-text-tertiary);margin-bottom:10px;margin-top:20px}
+.section-label:first-child{margin-top:0}
+.card{background:var(--color-background-secondary);border:1px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:14px 16px;margin-bottom:10px}
+.card-title{font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:8px}
+.card-body{font-size:13px;color:var(--color-text-secondary);line-height:1.7}
+.card-body ul{padding-left:16px}
+.card-body li{margin-bottom:4px}
+.q-block{background:var(--color-background-tertiary);border-left:3px solid #1D9E75;border-radius:0 6px 6px 0;padding:10px 12px;margin-bottom:8px;font-size:13px;line-height:1.65}
+.q-label{font-size:10px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:#1D9E75;margin-bottom:4px}
+.q-text{color:var(--color-text-primary)}
+.q-note{font-size:12px;color:var(--color-text-tertiary);margin-top:4px}
+.obj-block{background:var(--color-background-tertiary);border-left:3px solid #BA7517;border-radius:0 6px 6px 0;padding:10px 12px;margin-bottom:8px;font-size:13px;line-height:1.65}
+.obj-label{font-size:10px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:#BA7517;margin-bottom:4px}
+.obj-q{color:var(--color-text-secondary);font-style:italic;margin-bottom:6px}
+.obj-a{color:var(--color-text-primary)}
+.pkg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+@media(max-width:520px){.pkg-grid{grid-template-columns:1fr}}
+.pkg-card{border-radius:var(--border-radius-lg);padding:14px;border:1px solid var(--color-border-tertiary)}
+.pkg-card.trial{border-color:#5DCAA5;background:#E1F5EE}
+.pkg-card.partner{border-color:#EF9F27;background:#FAEEDA}
+.pkg-card.vip{border-color:#7F77DD;background:#EEEDFE}
+@media(prefers-color-scheme:dark){
+.pkg-card.trial{background:#04342C;border-color:#1D9E75}
+.pkg-card.partner{background:#412402;border-color:#BA7517}
+.pkg-card.vip{background:#26215C;border-color:#534AB7}
+}
+.pkg-name{font-size:13px;font-weight:500;margin-bottom:2px}
+.pkg-price{font-size:18px;font-weight:500;margin-bottom:2px}
+.pkg-period{font-size:11px;color:var(--color-text-tertiary);margin-bottom:8px}
+.pkg-feat{font-size:12px;color:var(--color-text-secondary);line-height:1.7}
+.pkg-feat li{list-style:none;padding-left:0;margin-bottom:2px}
+.pkg-feat li::before{content:"· ";color:var(--color-text-tertiary)}
+.badge{display:inline-block;font-size:11px;padding:2px 8px;border-radius:12px;font-weight:500;margin-bottom:6px}
+.badge-teal{background:#9FE1CB;color:#085041}
+.badge-amber{background:#FAC775;color:#633806}
+.badge-purple{background:#AFA9EC;color:#26215C}
+@media(prefers-color-scheme:dark){
+.badge-teal{background:#085041;color:#9FE1CB}
+.badge-amber{background:#633806;color:#FAC775}
+.badge-purple{background:#3C3489;color:#CECBF6}
+}
+.flow-step{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
+.step-num{width:28px;height:28px;border-radius:50%;background:#1D9E75;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;flex-shrink:0;margin-top:1px}
+.step-body{flex:1}
+.step-title{font-size:13px;font-weight:500;margin-bottom:4px}
+.step-desc{font-size:13px;color:var(--color-text-secondary);line-height:1.65}
+.tip{background:var(--color-background-tertiary);border-radius:6px;padding:8px 12px;font-size:12px;color:var(--color-text-secondary);margin-top:6px;line-height:1.6}
+</style>
+
+<div class="wrap">
+  <h2>Playbook Sale — Xstream Livestream</h2>
+  <div class="sub">Dùng cho toàn team · Kịch bản câu hỏi khai thác + Xử lý từ chối + Bảng giá</div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('open')">Câu hỏi khai thác</button>
+    <button class="tab" onclick="switchTab('objection')">Xử lý từ chối</button>
+    <button class="tab" onclick="switchTab('pricing')">Bảng giá & Gói</button>
+    <button class="tab" onclick="switchTab('flow')">Quy trình 7 bước</button>
+  </div>
+
+  <!-- TAB 1: CÂU HỎI KHAI THÁC -->
+  <div id="tab-open" class="panel active">
+    <div class="section-label">Tầng 1 — Xác nhận nền tảng & hiện trạng</div>
+    <div class="q-block">
+      <div class="q-label">Câu mở đầu</div>
+      <div class="q-text">"Anh/chị đang bán chủ yếu trên Shopee, TikTok hay Facebook Shop ạ?"</div>
+      <div class="q-note">→ Xác định nền tảng để tư vấn đúng gói. Xstream mạnh nhất ở Shopee & FB.</div>
+    </div>
+    <div class="q-block">
+      <div class="q-label">Khai thác hiện trạng lives</div>
+      <div class="q-text">"Hiện tại shop mình có đang livestream không ạ? Nếu có thì đang dùng hình thức nào — thuê người hay tự làm?"</div>
+      <div class="q-note">→ Biết được điểm đau: không có lives / tốn tiền thuê người / tự làm mệt.</div>
+    </div>
+    <div class="q-block">
+      <div class="q-label">Đo mức độ đầu tư hiện tại</div>
+      <div class="q-text">"Mỗi tháng shop đang chi khoảng bao nhiêu cho phần livestream ạ?"</div>
+      <div class="q-note">→ Nếu đang chi 20–50tr/tháng thuê người → dễ thuyết phục tiết kiệm. Nếu 0đ → khai thác cơ hội bị bỏ lỡ.</div>
+    </div>
+
+    <div class="section-label">Tầng 2 — Khai thác mục tiêu & nỗi đau</div>
+    <div class="q-block">
+      <div class="q-label">Mục tiêu doanh thu</div>
+      <div class="q-text">"Anh/chị đang muốn tăng doanh thu từ livestream hay đang cần ổn định traffic trước ạ?"</div>
+      <div class="q-note">→ Phân loại khách đang ở giai đoạn nào: mới bắt đầu hay đang scale.</div>
+    </div>
+    <div class="q-block">
+      <div class="q-label">Vấn đề nhân sự</div>
+      <div class="q-text">"Khó khăn nhất khi livestream hiện tại của shop là gì — tìm người, duy trì đều đặn hay chi phí quá cao?"</div>
+      <div class="q-note">→ Mỗi nỗi đau map thẳng vào 1 lợi ích của Xstream.</div>
+    </div>
+    <div class="q-block">
+      <div class="q-label">Khai thác tần suất</div>
+      <div class="q-text">"Shop đang lives khoảng bao nhiêu tiếng mỗi ngày ạ? Có thể duy trì đều không hay hay bị ngắt quãng?"</div>
+      <div class="q-note">→ Nếu &lt;4h/ngày hoặc không đều → đây là điểm bán: Xstream treo 15–20h/ngày, 24/7.</div>
+    </div>
+
+    <div class="section-label">Tầng 3 — Đánh giá mức sẵn sàng & chốt gói phù hợp</div>
+    <div class="q-block">
+      <div class="q-label">Video sẵn có không</div>
+      <div class="q-text">"Hiện shop có video livestream sẵn chưa, hay cần bên em hỗ trợ sản xuất từ đầu?"</div>
+      <div class="q-note">→ Chưa có video → đẩy gói Đồng Hành hoặc VIP (có studio + host). Đã có → gói Trải Nghiệm đủ dùng.</div>
+    </div>
+    <div class="q-block">
+      <div class="q-label">Ngân sách định hướng</div>
+      <div class="q-text">"Anh/chị đang nghĩ đến mức đầu tư khoảng bao nhiêu cho kênh livestream trong 1–3 tháng tới ạ?"</div>
+      <div class="q-note">→ 5–7tr → Trải Nghiệm. 10–15tr → Đồng Hành. 20tr+ → VIP. Không biết → tư vấn bắt đầu từ thử nghiệm.</div>
+    </div>
+    <div class="q-block">
+      <div class="q-label">Câu chốt gói</div>
+      <div class="q-text">"Dựa trên tình hình anh/chị vừa chia sẻ, em thấy gói [X] đang phù hợp nhất. Anh/chị muốn em giải thích chi tiết quyền lợi gói đó không ạ?"</div>
+      <div class="q-note">→ Đừng hỏi "anh/chị thấy gói nào phù hợp" — người chưa hiểu sản phẩm không biết chọn. Mình phải đề xuất trước.</div>
+    </div>
+  </div>
+
+  <!-- TAB 2: XỬ LÝ TỪ CHỐI -->
+  <div id="tab-objection" class="panel">
+    <div class="section-label">Từ chối phổ biến nhất</div>
+
+    <div class="obj-block">
+      <div class="obj-label">Giá cao quá</div>
+      <div class="obj-q">"5–6 triệu/tháng hơi cao, để em suy nghĩ thêm..."</div>
+      <div class="obj-a">"Anh/chị đang thuê người lives thì 1 ngày 2 tiếng đã 300–500k, tháng là 9–15tr rồi. Xstream 6tr treo 15–20h/ngày, tính ra chưa tới 15k/h. Mình không so sánh với không làm gì — mình so với chi phí đang chi mà thôi. Hay anh/chị thử 1 tuần với 1tr phí máy để có số liệu cụ thể trước khi quyết định?"</div>
+    </div>
+
+    <div class="obj-block">
+      <div class="obj-label">Sợ khóa shop</div>
+      <div class="obj-q">"Lỡ bị Shopee phát hiện khóa shop thì sao?"</div>
+      <div class="obj-a">"Mỗi shop Xstream treo trên 1 điện thoại riêng biệt, có tường lửa chống quét — khác hoàn toàn với bên rẻ tiền treo máy tính nhiều shop cùng lúc, quét là quét cả chùm. Bên em 300 shop đang chạy, kể cả shop mall doanh thu lớn, chưa có case nào bị khóa. Trong hợp đồng cam kết rõ: nếu có vấn đề từ phía Xstream, khách đơn phương chấm dứt và hoàn tiền 100%."</div>
+    </div>
+
+    <div class="obj-block">
+      <div class="obj-label">Chưa có video</div>
+      <div class="obj-q">"Mình chưa có video livestream sẵn..."</div>
+      <div class="obj-a">"Không sao ạ — đó là lý do gói Đồng Hành và VIP của Xstream có luôn đội studio + host kinh nghiệm 2–3 năm. Khách chỉ cần gửi hàng mẫu, còn lại Xstream lo từ A–Z: kịch bản, quay, dựng, vận hành. Anh/chị không cần đụng tay vào gì cả."</div>
+    </div>
+
+    <div class="obj-block">
+      <div class="obj-label">Đang dùng bên khác rẻ hơn</div>
+      <div class="obj-q">"Bên tôi đang dùng chỗ khác rẻ hơn rồi..."</div>
+      <div class="obj-a">"Anh/chị cho em hỏi bên đó có bị lỗi video mờ, giật lag hoặc lo ngại bị quét không ạ? Bên dùng máy tính giá rẻ thường treo nhiều shop cùng lúc — khi nền tảng quét là quét cả chùm, không có cảnh báo trước. Xstream dùng điện thoại riêng từng shop, có hợp đồng pháp nhân đầy đủ và bảo hành rõ ràng. Nếu bên kia có vấn đề, bên em sẵn sàng chuyển qua và tặng thêm video concept mới."</div>
+    </div>
+
+    <div class="obj-block">
+      <div class="obj-label">Để sau / chưa cần</div>
+      <div class="obj-q">"Để tháng sau rảnh hơn rồi tính..."</div>
+      <div class="obj-a">"Anh/chị cứ chờ thì bên cạnh đang treo 24/7 rồi. Shopee đang ưu tiên đẩy shop livestream lên đề xuất tự nhiên — shop nào làm trước hưởng traffic trước. Mình không cần đầu tư nhiều ngay — thử 1 tuần với 1tr phí máy, có báo cáo số liệu cụ thể. Thấy hiệu quả mới lên gói chính, không hiệu quả dừng luôn."</div>
+    </div>
+
+    <div class="obj-block">
+      <div class="obj-label">Sợ lừa đảo / ở xa</div>
+      <div class="obj-q">"Anh ở xa, sợ lừa đảo lắm..."</div>
+      <div class="obj-a">"Hoàn toàn hiểu ạ. Bên em có pháp nhân công ty đầy đủ, hợp đồng cam kết hoàn tiền 100% nếu vi phạm. Mình không vì vài triệu mà đánh đổi uy tín của 300 shop đang là khách. Nếu anh/chị muốn nhẹ nhàng hơn, mình thanh toán 50% trước, 50% sau 7 ngày thấy hệ thống chạy ổn."</div>
+    </div>
+  </div>
+
+  <!-- TAB 3: BẢNG GIÁ -->
+  <div id="tab-pricing" class="panel">
+    <div class="section-label">3 gói dịch vụ Xstream</div>
+    <div class="pkg-grid">
+      <div class="pkg-card trial">
+        <div class="badge badge-teal">Gói Trải Nghiệm</div>
+        <div class="pkg-price">6.000.000đ</div>
+        <div class="pkg-period">1 tháng · Khởi đầu thử nghiệm</div>
+        <ul class="pkg-feat">
+          <li>450h lives/tháng</li>
+          <li>Studio điện thoại (cơ bản)</li>
+          <li>1 Host mới</li>
+          <li>1 Kịch bản, 1 Concept cơ bản</li>
+        </ul>
+      </div>
+      <div class="pkg-card partner">
+        <div class="badge badge-amber">Gói Đồng Hành</div>
+        <div class="pkg-price">14.000.000đ</div>
+        <div class="pkg-period">3 tháng · Tăng trưởng bền vững</div>
+        <ul class="pkg-feat">
+          <li>480h lives/tháng</li>
+          <li>Studio máy ảnh chuyên nghiệp</li>
+          <li>2 Host (1 năm kinh nghiệm)</li>
+          <li>3 Concept + 3 Kịch bản</li>
+          <li>3 Video 1h/tháng</li>
+          <li>Chatbot AI CSKH 24/7</li>
+          <li>Mentor 1-1 TikTok</li>
+          <li>Báo cáo + hỗ trợ Qcao</li>
+        </ul>
+      </div>
+      <div class="pkg-card vip">
+        <div class="badge badge-purple">Gói VIP</div>
+        <div class="pkg-price">25.000.000đ</div>
+        <div class="pkg-period">6 tháng · Tăng trưởng đột phá</div>
+        <ul class="pkg-feat">
+          <li>500h lives/tháng</li>
+          <li>Studio máy ảnh cao cấp</li>
+          <li>3 Host (3 năm kinh nghiệm)</li>
+          <li>6 Concept độc quyền</li>
+          <li>6 Video 1h thay đổi/tháng</li>
+          <li>3 Buổi Coaching 1-1</li>
+          <li>Chatbot AI CSKH 24/7</li>
+          <li>Báo cáo + hỗ trợ Qcao</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section-label">Cách map gói theo khách</div>
+    <div class="card">
+      <div class="card-body">
+        <ul>
+          <li><strong>Khách chưa bao giờ làm lives</strong> → Trải Nghiệm 6tr. Thử 1 tháng, có số liệu, lên Đồng Hành.</li>
+          <li><strong>Khách đang thuê người &amp; muốn thay thế</strong> → Đồng Hành 14tr/3 tháng. Tiết kiệm hơn thuê người, có đội làm hộ hoàn toàn.</li>
+          <li><strong>Khách đang scale mạnh, cần đột phá</strong> → VIP 25tr/6 tháng. Tính ra 4.1tr/tháng — rẻ nhất trong 3 gói.</li>
+          <li><strong>Khách phân vân, sợ rủi ro</strong> → Test 7 ngày, phí máy 1tr. Xong có báo cáo, thấy hiệu quả mới chuyển gói chính.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">So sánh nhanh — Xstream vs thuê người</div>
+      <div class="card-body">
+        <ul>
+          <li><strong>Thuê streamer:</strong> 150–200k/h × 8h = 1.2–1.6tr/ngày → 36–48tr/tháng. Không cam kết doanh số.</li>
+          <li><strong>Xstream Trải Nghiệm:</strong> 6tr/tháng = 13k/h treo 15–20h/ngày. Tự động 24/7. Cam kết hoàn tiền.</li>
+          <li><strong>ROI điểm hoà vốn:</strong> Chỉ cần tăng thêm 1–2 đơn/ngày từ lives là đã bù đủ chi phí gói.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 4: QUY TRÌNH 7 BƯỚC -->
+  <div id="tab-flow" class="panel">
+    <div class="section-label">Quy trình vận hành chiến dịch Xstream</div>
+    <div class="card" style="margin-bottom:16px">
+      <div class="card-body" style="font-size:12px;color:var(--color-text-tertiary)">Dùng để giải thích với khách khi họ hỏi "quy trình làm việc thế nào" — giúp họ thấy mình không phải làm gì.</div>
+    </div>
+    <div class="flow-step"><div class="step-num">1</div><div class="step-body"><div class="step-title">Nhận sản phẩm</div><div class="step-desc">Khách gửi hàng mẫu về studio Xstream. Đội kỹ thuật và host nghiên cứu sản phẩm.</div></div></div>
+    <div class="flow-step"><div class="step-num">2</div><div class="step-body"><div class="step-title">Lên kịch bản nội dung</div><div class="step-desc">Đội nội dung viết kịch bản bán hàng riêng cho từng sản phẩm — chú trọng điểm chuyển đổi cao và xử lý câu hỏi phổ biến từ khách mua.</div></div></div>
+    <div class="flow-step"><div class="step-num">3</div><div class="step-body"><div class="step-title">Feedback & chốt kịch bản</div><div class="step-desc">Xstream gửi kịch bản cho khách duyệt. Khách góp ý, Xstream chỉnh sửa đến khi ổn.</div><div class="tip">Khách không cần biết về kỹ thuật — chỉ cần xác nhận thông tin sản phẩm đúng chưa.</div></div></div>
+    <div class="flow-step"><div class="step-num">4</div><div class="step-body"><div class="step-title">Sản xuất & ghi hình</div><div class="step-desc">Đội studio quay video livestream theo concept đã duyệt. Chất lượng 98% giống lives thật.</div></div></div>
+    <div class="flow-step"><div class="step-num">5</div><div class="step-body"><div class="step-title">Bàn giao video</div><div class="step-desc">Video hoàn thiện gửi khách xem lại lần cuối trước khi treo.</div></div></div>
+    <div class="flow-step"><div class="step-num">6</div><div class="step-body"><div class="step-title">Tạo tài khoản phụ</div><div class="step-desc">Xstream hướng dẫn khách tạo tài khoản phụ trên Shopee/FB. Không cần giao tài khoản shop chính.</div><div class="tip">Đây là điểm giải tỏa nỗi sợ "mất kiểm soát" của khách — nhấn mạnh khi tư vấn.</div></div></div>
+    <div class="flow-step"><div class="step-num">7</div><div class="step-body"><div class="step-title">Treo livestream & vận hành</div><div class="step-desc">Xstream cài đặt toàn bộ, kích hoạt treo 24/7. Khách nhận báo cáo mỗi tối 20h. Mọi vấn đề phát sinh Xstream xử lý trong ngày.</div></div></div>
+  </div>
+</div>
+
+<script>
+function switchTab(t){
+  document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('tab-'+t).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
